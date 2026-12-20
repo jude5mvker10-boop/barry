@@ -27,7 +27,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 main{max-width:1000px;margin:22px auto;padding:0 20px 40px}
 h1{font-family:var(--disp);font-size:38px;line-height:1.1;margin-bottom:4px}
 .sub{color:var(--mute);margin-bottom:18px}
-.note{background:#fff7dc;border:1px solid #ecd48a;border-radius:6px;padding:9px 14px;font-size:14px;margin-bottom:18px}
+.note{background:#eef3ec;border:1px solid #cfdccd;border-radius:6px;padding:9px 14px;font-size:14px;margin-bottom:18px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:520px}
@@ -73,7 +73,7 @@ select{font:500 15px var(--body);padding:8px 12px;border:1px solid var(--line);b
 <main>
   <h1 id="title"></h1>
   <p class="sub" id="sub"></p>
-  <div class="note"><strong>Données d'exemple.</strong> Les scores et les joueurs ci-dessous servent à tester le site. Remplacez-les dans la section <code>DATA</code> du fichier avec les vrais résultats.</div>
+  <div class="note" id="asof"></div>
 
   <section id="table"></section>
   <section id="matches" class="hidden"></section>
@@ -81,113 +81,107 @@ select{font:500 15px var(--body);padding:8px 12px;border:1px solid var(--line);b
 </main>
 
 <script>
-/* ============ DATA : à modifier avec les vraies informations ============ */
+/* ============ DATA : à mettre à jour (source : Score SN, BeSoccer, Direct Foot Africa, GSA) ============ */
+const ASOF = "Données au 20 décembre 2026, avant les matchs de la journée. Les sources publiques ne sont pas toujours synchronisées.";
 const DATA = {
   L1: {
-    name: "Ligue 1", season: "Saison 2026-2027", slots: {top: 3, bottom: 2},
-    teams: ["Jaraaf","Génération Foot","Teungueth FC","Casa Sports","Pikine","Dakar Sacré-Cœur"],
-    matches: [
-      // [journée, date, domicile, score dom, score ext, extérieur]  (score null = à jouer)
-      [1,"2026-11-14","Jaraaf",2,1,"Pikine"],
-      [1,"2026-11-14","Génération Foot",1,1,"Casa Sports"],
-      [1,"2026-11-15","Teungueth FC",0,2,"Dakar Sacré-Cœur"],
-      [2,"2026-11-21","Casa Sports",1,0,"Jaraaf"],
-      [2,"2026-11-21","Pikine",0,3,"Génération Foot"],
-      [2,"2026-11-22","Dakar Sacré-Cœur",1,1,"Teungueth FC"],
-      [3,"2027-01-09","Jaraaf",null,null,"Génération Foot"],
-      [3,"2027-01-09","Teungueth FC",null,null,"Pikine"],
-      [3,"2027-01-10","Casa Sports",null,null,"Dakar Sacré-Cœur"]
+    name: "Ligue 1", season: "Saison 2026-2027", top: 0, bottom: 0,
+    // [club, J, V, N, D, BP, BC, Pts]
+    table: [
+      ["US Gorée",9,5,3,1,9,3,18],["Diambars FC",9,4,4,1,8,3,16],["ASC Jaraaf",9,4,4,1,8,4,16],
+      ["Génération Foot",9,4,3,2,11,6,15],["HLM Dakar",9,4,3,2,12,10,15],["AJEL Rufisque",9,3,5,1,7,6,14],
+      ["Wally Daan",9,3,4,2,10,7,13],["Guédiawaye FC",9,3,4,2,8,9,13],["AS Pikine",9,3,4,2,8,9,13],
+      ["Essamaye FC",9,3,3,3,5,4,12],["Dakar Sacré-Cœur",9,2,5,2,8,7,11],["Teungueth FC",9,1,5,3,7,9,8],
+      ["La Linguère",9,2,2,5,4,8,8],["US Ouakam",9,2,0,7,7,14,6],["Stade de Mbour",9,0,5,4,3,9,5],["Casa Sports",9,0,4,5,4,11,4]
     ],
-    players: [
-      ["Moussa Diop","Génération Foot","Attaquant",4,1],
-      ["Ibrahima Sow","Jaraaf","Attaquant",3,2],
-      ["Cheikh Ndiaye","Dakar Sacré-Cœur","Milieu",2,3],
-      ["Abdou Fall","Casa Sports","Attaquant",2,0],
-      ["Pape Gueye","Teungueth FC","Milieu",1,2],
-      ["Mamadou Sarr","Pikine","Défenseur",1,0]
-    ]
+    // [domicile, score dom, score ext, extérieur]
+    results: [
+      ["Jaraaf",0,0,"Dakar Sacré-Cœur"],["AJEL",1,1,"Teungueth FC"],["Wally Daan",2,2,"Guédiawaye FC"],
+      ["US Gorée",1,0,"Casa Sports"],["Diambars",1,0,"La Linguère"],["HLM",1,2,"AS Pikine"],
+      ["La Linguère",1,3,"AJEL"],["HLM",1,2,"Génération Foot"],["Dakar Sacré-Cœur",2,2,"Wally Daan"]
+    ],
+    // [domicile, extérieur, horaire]
+    upcoming: [
+      ["AS Pikine","US Gorée","20 décembre, 17h30"],["Casa Sports","Jaraaf","20 décembre, 17h30"],
+      ["Guédiawaye FC","Diambars","20 décembre, 17h30"],["Teungueth FC","Essamaye FC","20 décembre, 17h30"],
+      ["US Ouakam","Stade de Mbour","20 décembre, 17h30"]
+    ],
+    // [joueur, club, nombre]
+    scorers: [["Pape Cheikh Badiane","US Gorée",4],["Mouhamadou Goudiaby","Wally Daan",4],["Moussa Diallo","HLM",4],
+      ["Cheikh Cherif Gueye","Diambars",4],["Amady Ba Niamadio","Génération Foot",3],["Mamadou Diop","La Linguère",3]],
+    assists: [["O. Mbengue","US Gorée",2],["Abdoulaye Faty","Guédiawaye FC",2],["Abdoulaye Oualy","Jaraaf",2]],
+    coaches: [["Génération Foot","Boubacar Gadiaga"],["Jaraaf","Souleymane Diallo"],["AJEL","Jacob Ba"],
+      ["Teungueth FC","Malick Daf"],["US Ouakam","Moussa Diatta"],["Casa Sports","Balla Djiba"]]
   },
   L2: {
-    name: "Ligue 2", season: "Saison 2026-2027", slots: {top: 2, bottom: 2},
-    teams: ["Mbour Petite-Côte","Guédiawaye FC","Linguère","Stade de Mbour","AS Douanes","Diambars"],
-    matches: [
-      [1,"2026-11-14","Linguère",1,0,"Diambars"],
-      [1,"2026-11-14","AS Douanes",2,2,"Guédiawaye FC"],
-      [1,"2026-11-15","Mbour Petite-Côte",3,1,"Stade de Mbour"],
-      [2,"2026-11-21","Diambars",0,0,"AS Douanes"],
-      [2,"2026-11-21","Guédiawaye FC",1,2,"Mbour Petite-Côte"],
-      [2,"2026-11-22","Stade de Mbour",0,1,"Linguère"],
-      [3,"2027-01-09","Linguère",null,null,"Mbour Petite-Côte"],
-      [3,"2027-01-09","AS Douanes",null,null,"Stade de Mbour"]
+    name: "Ligue 2", season: "Saison 2026-2027", top: 2, bottom: 2,
+    table: [
+      ["Jamono Fatick",9,6,2,1,15,6,20],["UCST Port",9,6,1,2,14,8,19],["Guelwaars FC",9,5,3,1,7,3,18],
+      ["AS Douanes",9,4,4,1,8,3,16],["AS Bambey",9,4,4,1,9,5,16],["SONACOS",9,4,3,2,8,8,15],
+      ["ASC Cambérène",9,4,1,4,9,8,13],["Dakar FC",9,4,1,4,10,10,13],["Amitié FC",9,4,0,5,11,12,12],
+      ["ASC Saloum",9,3,2,4,10,10,11],["AS Forces Armées",9,3,2,4,6,7,11],["DUC",9,2,2,5,9,12,8],
+      ["NGB",9,2,2,5,8,12,8],["Teranga SC",9,1,5,3,6,11,8],["Oslo FA",9,2,2,5,10,16,8],["AS Kaffrine",9,0,2,7,1,10,2]
     ],
-    players: [
-      ["Alioune Badji","Mbour Petite-Côte","Attaquant",3,1],
-      ["Samba Ba","Guédiawaye FC","Attaquant",2,0],
-      ["Omar Thiam","Linguère","Milieu",1,2],
-      ["Babacar Mbaye","AS Douanes","Attaquant",2,1]
-    ]
+    results: [
+      ["NGB",0,2,"Jamono Fatick"],["ASC Cambérène",1,1,"AS Douanes"],["ASC Saloum",0,2,"UCST Port"],
+      ["AS Kaffrine",0,1,"NGB"],["Guelwaars",0,0,"AS Bambey"],["Amitié FC",0,1,"Dakar FC"]
+    ],
+    upcoming: [
+      ["AS Kaffrine","ASC Saloum","20 décembre"],["AS Douanes","DUC","20 décembre"],
+      ["Dakar FC","Guelwaars FC","20 décembre"],["SONACOS","UCST Port","20 décembre"],
+      ["ASFA","Amitié FC","21 décembre"]
+    ],
+    scorers: [["Souleymane Baïlo Diallo","UCST Port",6],["Mamour Diop","Jamono Fatick",5],["Thierno Samba Sarr","Oslo FA",4],
+      ["Mansour Camara","SONACOS",4],["Balla Fodé Camara","Jamono Fatick",4],["Georges Dakosta Samb","Dakar FC",4],
+      ["Bassirou Yoro Boubane","ASC Cambérène",4]],
+    assists: [],
+    coaches: [["Jamono Fatick","El Hadji Seck"],["DUC","Boubacar Arfang Mané"],["Teranga SC","Bernard Mendy"],["Amitié FC","Erol Malkoc"]]
   }
 };
 /* ======================================================================== */
 
 let league = "L1";
 const $ = s => document.querySelector(s);
-const fmt = d => new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-
-function standings(L){
-  const t = {};
-  L.teams.forEach(n => t[n] = {n,j:0,g:0,nl:0,p:0,bp:0,bc:0});
-  L.matches.forEach(([,,h,hs,as,a]) => {
-    if(hs===null) return;
-    const H=t[h], A=t[a];
-    H.j++;A.j++;H.bp+=hs;H.bc+=as;A.bp+=as;A.bc+=hs;
-    if(hs>as){H.g++;A.p++} else if(hs<as){A.g++;H.p++} else {H.nl++;A.nl++}
-  });
-  return Object.values(t).map(x=>({...x,pts:x.g*3+x.nl,diff:x.bp-x.bc}))
-    .sort((a,b)=>b.pts-a.pts||b.diff-a.diff||b.bp-a.bp||a.n.localeCompare(b.n));
-}
+const sign = n => n > 0 ? "+" + n : n < 0 ? "−" + Math.abs(n) : "0";
 
 function renderTable(L){
-  const rows = standings(L), n = rows.length;
+  const n = L.table.length;
+  const legend = L.top ? `<p class="legend">Vert : montée en Ligue 1 (2 premiers). Rouge : descente en National 1 (2 derniers).</p>` : "";
   $("#table").innerHTML = `<div class="panel scroll"><table>
-    <thead><tr><th>#</th><th>Équipe</th><th>J</th><th>G</th><th>N</th><th>P</th><th>BP</th><th>BC</th><th>Diff</th><th>Pts</th></tr></thead>
-    <tbody>${rows.map((r,i)=>`<tr class="${i<L.slots.top?"top":i>=n-L.slots.bottom?"bot":""}">
-      <td>${i+1}</td><td>${r.n}</td><td>${r.j}</td><td>${r.g}</td><td>${r.nl}</td><td>${r.p}</td>
-      <td>${r.bp}</td><td>${r.bc}</td><td>${r.diff>0?"+":""}${r.diff}</td><td class="pts">${r.pts}</td></tr>`).join("")}</tbody></table></div>
-    <p class="legend">Vert : places en tête du classement. Rouge : zone de relégation.</p>`;
+    <thead><tr><th>#</th><th>Équipe</th><th>J</th><th>V</th><th>N</th><th>D</th><th>BP</th><th>BC</th><th>Diff</th><th>Pts</th></tr></thead>
+    <tbody>${L.table.map((r,i)=>`<tr class="${i<L.top?"top":i>=n-L.bottom&&L.bottom?"bot":""}">
+      <td>${i+1}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td>
+      <td>${r[5]}</td><td>${r[6]}</td><td>${sign(r[5]-r[6])}</td><td class="pts">${r[7]}</td></tr>`).join("")}</tbody></table></div>${legend}`;
 }
 
-function matchHTML([,d,h,hs,as,a]){
-  const done = hs!==null;
-  return `<div class="match"><span class="h">${h}</span>
-    <span class="score ${done?"":"up"}">${done?hs+" - "+as:"à jouer"}</span><span class="a">${a}</span>
-    <span class="date">${fmt(d)}</span></div>`;
-}
+const resultRow = ([h,hs,as,a]) => `<div class="match"><span class="h">${h}</span><span class="score">${hs} - ${as}</span><span class="a">${a}</span></div>`;
+const nextRow = ([h,a,d]) => `<div class="match"><span class="h">${h}</span><span class="score up">à jouer</span><span class="a">${a}</span><span class="date">${d}</span></div>`;
 
 function renderMatches(L){
-  const days = [...new Set(L.matches.map(m=>m[0]))].sort((a,b)=>b-a);
-  const opts = days.map(d=>`<option value="${d}">Journée ${d}</option>`).join("");
-  $("#matches").innerHTML = `<div class="filters"><label>Afficher <select id="day"><option value="all">Toutes les journées</option>${opts}</select></label></div><div id="list"></div>`;
-  const draw = () => {
-    const v = $("#day").value;
-    const shown = days.filter(d=>v==="all"||String(d)===v);
-    $("#list").innerHTML = shown.map(d=>`<h2>Journée ${d}</h2><div class="panel">${
-      L.matches.filter(m=>m[0]===d).map(matchHTML).join("")}</div>`).join("");
-  };
-  $("#day").onchange = draw; draw();
+  $("#matches").innerHTML = `<h2>Prochains matchs</h2><div class="panel">${L.upcoming.map(nextRow).join("")}</div>
+    <h2>Derniers résultats</h2><div class="panel">${L.results.map(resultRow).join("")}</div>`;
+}
+
+function listTable(title, head, rows){
+  if(!rows.length) return "";
+  return `<h2>${title}</h2><div class="panel scroll"><table><thead><tr><th>#</th><th>${head[0]}</th><th>${head[1]}</th>${head[2]?`<th>${head[2]}</th>`:""}</tr></thead>
+    <tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td style="text-align:center">${r[1]}</td>${r[2]!==undefined?`<td class="pts">${r[2]}</td>`:""}</tr>`).join("")}</tbody></table></div>`;
 }
 
 function renderPlayers(L){
-  const rows = [...L.players].sort((a,b)=>b[3]-a[3]||b[4]-a[4]);
-  $("#players").innerHTML = `<h2>Meilleurs buteurs</h2><div class="panel scroll"><table>
-    <thead><tr><th>#</th><th>Joueur</th><th>Club</th><th>Poste</th><th>Buts</th><th>Passes déc.</th></tr></thead>
-    <tbody>${rows.map((p,i)=>`<tr><td>${i+1}</td><td>${p[0]}</td><td style="text-align:center">${p[1]}</td><td>${p[2]}</td><td class="pts">${p[3]}</td><td>${p[4]}</td></tr>`).join("")}</tbody></table></div>`;
+  $("#players").innerHTML =
+    listTable("Meilleurs buteurs",["Joueur","Club","Buts"],L.scorers) +
+    listTable("Meilleurs passeurs",["Joueur","Club","Passes"],L.assists) +
+    `<h2>Entraîneurs</h2><div class="panel scroll"><table><thead><tr><th>Club</th><th>Entraîneur</th></tr></thead>
+    <tbody>${L.coaches.map(c=>`<tr><td style="text-align:left">${c[0]}</td><td style="text-align:left;font-weight:600">${c[1]}</td></tr>`).join("")}</tbody></table></div>
+    <p class="legend">Les effectifs complets des clubs ne sont pas encore disponibles de façon fiable.</p>`;
 }
 
 function render(){
   const L = DATA[league];
   $("#title").textContent = L.name;
   $("#sub").textContent = L.season;
+  $("#asof").textContent = ASOF;
   renderTable(L); renderMatches(L); renderPlayers(L);
 }
 
