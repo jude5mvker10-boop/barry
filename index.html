@@ -3,177 +3,204 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Football Info – Résultats, classement et actualités</title>
-<meta name="description" content="Résultats, classement et actualités du championnat.">
+<title>Foot Sénégal – Ligue 1 et Ligue 2</title>
+<meta name="description" content="Classements, résultats, calendrier et joueurs de la Ligue 1 et de la Ligue 2 du Sénégal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --paper: #ffffff;
-    --ink: #14213d;
-    --muted: #5b6478;
-    --line: #d9dde6;
-    --yellow: #f5c518;
-    --red: #d62828;
-    --turf: #1f6b3a;
-    --max: 1040px;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 400 1.0625rem/1.6 "Barlow", system-ui, sans-serif;
-  }
-  h1, h2, h3, .num { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; line-height: 1.05; margin: 0; }
-  a { color: inherit; }
-  a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
-
-  /* En-tête */
-  header { border-bottom: 4px solid var(--ink); }
-  header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding-top: 1rem; padding-bottom: 1rem; }
-  .logo { font: 800 1.75rem "Barlow Condensed", sans-serif; text-decoration: none; letter-spacing: .01em; }
-  .logo span { background: var(--yellow); padding: 0 .35rem; margin-left: .15rem; }
-  nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; font-weight: 600; }
-  nav a { text-decoration: none; padding: .25rem 0; border-bottom: 3px solid transparent; }
-  nav a:hover { border-bottom-color: var(--red); }
-
-  /* Tableau d'affichage */
-  .hero { background: var(--turf); color: #fff; }
-  .hero .wrap { padding-top: 2.5rem; padding-bottom: 2.5rem; }
-  .hero p.meta { margin: 0 0 1.25rem; color: #cfe6d6; }
-  .score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; }
-  .score .team { font: 800 clamp(1.6rem, 5vw, 3.2rem) "Barlow Condensed", sans-serif; text-transform: uppercase; }
-  .score .team:last-child { text-align: right; }
-  .score .num { font-size: clamp(3.5rem, 14vw, 8rem); font-weight: 800; background: var(--paper); color: var(--ink); padding: .1em .3em; letter-spacing: .04em; }
-  .hero a.more { display: inline-block; margin-top: 1.5rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-
-  /* Sections */
-  section { padding: 3rem 0; }
-  section + section { border-top: 1px solid var(--line); }
-  h2 { font-size: 2.25rem; font-weight: 800; margin-bottom: 1.25rem; }
-  .grid { display: grid; gap: 3rem; grid-template-columns: 1fr; }
-  @media (min-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
-  .scroll { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; min-width: 420px; }
-  th, td { padding: .6rem .5rem; text-align: left; border-bottom: 1px solid var(--line); }
-  th { font-weight: 600; color: var(--muted); font-size: .95rem; }
-  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
-  tr.top td:first-child { box-shadow: inset 4px 0 0 var(--turf); }
-  tr.down td:first-child { box-shadow: inset 4px 0 0 var(--red); }
-  td strong { font-weight: 600; }
-  .legend { color: var(--muted); font-size: .95rem; margin-top: .75rem; }
-
-  /* Actualités */
-  .news { display: grid; gap: 2rem; grid-template-columns: 1fr; }
-  @media (min-width: 760px) { .news { grid-template-columns: repeat(3, 1fr); } }
-  .news article { border-top: 4px solid var(--ink); padding-top: .75rem; }
-  .news article:nth-child(2) { border-top-color: var(--yellow); }
-  .news article:nth-child(3) { border-top-color: var(--red); }
-  .news time { color: var(--muted); font-size: .95rem; }
-  .news h3 { font-size: 1.6rem; font-weight: 800; margin: .25rem 0 .5rem; }
-  .news p { margin: 0; }
-
-  footer { background: var(--ink); color: #c9cfdc; padding: 2rem 0; font-size: .95rem; }
+:root{--green:#0c4a2b;--green2:#136b3d;--bg:#f5f6f2;--card:#fff;--ink:#16201a;--mute:#5d6a62;--line:#dfe3dc;--gold:#f0b92b;--red:#d0272d;
+--disp:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Barlow',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--green);color:#fff}
+.bar{max-width:1000px;margin:auto;padding:18px 20px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-family:var(--disp);font-size:28px;font-weight:700;letter-spacing:.5px}
+.logo i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-right:8px}
+.stripe{height:4px;background:linear-gradient(90deg,var(--green2) 33%,var(--gold) 33% 66%,var(--red) 66%)}
+.league{display:flex;gap:6px}
+.league button{font:600 15px var(--body);padding:7px 16px;border-radius:20px;border:1px solid #ffffff55;background:none;color:#fff;cursor:pointer}
+.league button[aria-pressed=true]{background:var(--gold);color:var(--green);border-color:var(--gold)}
+nav{max-width:1000px;margin:auto;padding:14px 20px 0;display:flex;gap:4px}
+nav button{font:600 16px var(--body);padding:10px 18px;border:0;background:none;color:#ffffffb3;cursor:pointer;border-bottom:3px solid transparent}
+nav button[aria-selected=true]{color:#fff;border-color:var(--gold)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:1000px;margin:22px auto;padding:0 20px 40px}
+h1{font-family:var(--disp);font-size:38px;line-height:1.1;margin-bottom:4px}
+.sub{color:var(--mute);margin-bottom:18px}
+.note{background:#fff7dc;border:1px solid #ecd48a;border-radius:6px;padding:9px 14px;font-size:14px;margin-bottom:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:11px 12px;text-align:center;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{font-size:13px;color:var(--mute);font-weight:600;background:#fafbf8}
+td:nth-child(2),th:nth-child(2){text-align:left}
+td:nth-child(2){font-weight:600}
+td.pts{font-weight:700}
+tr.top td:first-child{box-shadow:inset 4px 0 var(--green2)}
+tr.bot td:first-child{box-shadow:inset 4px 0 var(--red)}
+.legend{font-size:13px;color:var(--mute);margin-top:10px}
+h2{font-family:var(--disp);font-size:24px;margin:22px 0 10px}
+h2:first-child{margin-top:0}
+.match{display:grid;grid-template-columns:1fr 84px 1fr;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line);gap:8px}
+.match:last-child{border:0}
+.match .h{text-align:right;font-weight:600}.match .a{font-weight:600}
+.score{font-family:var(--disp);font-size:26px;font-weight:700;text-align:center;background:var(--green);color:#fff;border-radius:6px;padding:0 6px}
+.score.up{background:#eef0ea;color:var(--mute);font-size:17px;font-family:var(--body);font-weight:600;padding:4px 6px}
+.date{grid-column:1/-1;font-size:13px;color:var(--mute);text-align:center;margin-top:-4px}
+.filters{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+select{font:500 15px var(--body);padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.hidden{display:none}
+@media(max-width:560px){h1{font-size:30px}.match{grid-template-columns:1fr 70px 1fr;padding:12px}}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="wrap">
-    <a class="logo" href="#">Football<span>Info</span></a>
-    <nav aria-label="Navigation principale">
-      <ul>
-        <li><a href="#resultats">Résultats</a></li>
-        <li><a href="#classement">Classement</a></li>
-        <li><a href="#actualites">Actualités</a></li>
-      </ul>
-    </nav>
+  <div class="bar">
+    <div class="logo"><i></i>Foot Sénégal</div>
+    <div class="league" role="group" aria-label="Championnat">
+      <button data-l="L1" aria-pressed="true">Ligue 1</button>
+      <button data-l="L2" aria-pressed="false">Ligue 2</button>
+    </div>
   </div>
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" data-t="table" aria-selected="true">Classement</button>
+    <button role="tab" data-t="matches" aria-selected="false">Matchs</button>
+    <button role="tab" data-t="players" aria-selected="false">Joueurs</button>
+  </nav>
+  <div class="stripe"></div>
 </header>
 
 <main>
-  <div class="hero">
-    <div class="wrap">
-      <p class="meta">Dernier match · Journée 14 · Samedi 13 décembre</p>
-      <div class="score" aria-label="AS Horizon 3, US Littoral 1">
-        <div class="team">AS Horizon</div>
-        <div class="num">3–1</div>
-        <div class="team">US Littoral</div>
-      </div>
-      <a class="more" href="#actualites">Lire le compte rendu</a>
-    </div>
-  </div>
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+  <div class="note"><strong>Données d'exemple.</strong> Les scores et les joueurs ci-dessous servent à tester le site. Remplacez-les dans la section <code>DATA</code> du fichier avec les vrais résultats.</div>
 
-  <section>
-    <div class="wrap grid">
-      <div id="resultats">
-        <h2>Résultats</h2>
-        <div class="scroll">
-          <table>
-            <thead><tr><th>Date</th><th>Match</th><th class="n">Score</th></tr></thead>
-            <tbody>
-              <tr><td>13 déc.</td><td><strong>AS Horizon</strong> – US Littoral</td><td class="n">3–1</td></tr>
-              <tr><td>13 déc.</td><td>FC Rivage – <strong>Étoile Nord</strong></td><td class="n">0–2</td></tr>
-              <tr><td>14 déc.</td><td>Olympique Sud – AC Plaine</td><td class="n">1–1</td></tr>
-              <tr><td>14 déc.</td><td><strong>SC Colline</strong> – Jeunesse Est</td><td class="n">2–0</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="legend">Prochaine journée : samedi 20 décembre.</p>
-      </div>
-
-      <div id="classement">
-        <h2>Classement</h2>
-        <div class="scroll">
-          <table>
-            <thead><tr><th>#</th><th>Équipe</th><th class="n">J</th><th class="n">Diff.</th><th class="n">Pts</th></tr></thead>
-            <tbody>
-              <tr class="top"><td>1</td><td><strong>AS Horizon</strong></td><td class="n">14</td><td class="n">+18</td><td class="n">33</td></tr>
-              <tr class="top"><td>2</td><td>Étoile Nord</td><td class="n">14</td><td class="n">+11</td><td class="n">30</td></tr>
-              <tr><td>3</td><td>SC Colline</td><td class="n">14</td><td class="n">+6</td><td class="n">25</td></tr>
-              <tr><td>4</td><td>Olympique Sud</td><td class="n">14</td><td class="n">+1</td><td class="n">21</td></tr>
-              <tr><td>5</td><td>AC Plaine</td><td class="n">14</td><td class="n">-3</td><td class="n">17</td></tr>
-              <tr class="down"><td>6</td><td>US Littoral</td><td class="n">14</td><td class="n">-9</td><td class="n">12</td></tr>
-              <tr class="down"><td>7</td><td>FC Rivage</td><td class="n">14</td><td class="n">-24</td><td class="n">6</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="legend">Vert : qualifiés pour la finale. Rouge : relégation.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="actualites">
-    <div class="wrap">
-      <h2>Actualités</h2>
-      <div class="news">
-        <article>
-          <time datetime="2026-12-13">13 décembre 2026</time>
-          <h3>Horizon s'impose et reste en tête</h3>
-          <p>Trois buts en deuxième période suffisent à l'AS Horizon pour battre l'US Littoral.</p>
-        </article>
-        <article>
-          <time datetime="2026-12-12">12 décembre 2026</time>
-          <h3>Étoile Nord renforce son attaque</h3>
-          <p>Le club annonce l'arrivée d'un nouvel attaquant pour la deuxième partie de saison.</p>
-        </article>
-        <article>
-          <time datetime="2026-12-10">10 décembre 2026</time>
-          <h3>Le FC Rivage change d'entraîneur</h3>
-          <p>Dernier du classement, le club a décidé de mettre fin à sa collaboration avec son coach.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+  <section id="table"></section>
+  <section id="matches" class="hidden"></section>
+  <section id="players" class="hidden"></section>
 </main>
 
-<footer>
-  <div class="wrap">© 2026 Football Info. Tous droits réservés.</div>
-</footer>
+<script>
+/* ============ DATA : à modifier avec les vraies informations ============ */
+const DATA = {
+  L1: {
+    name: "Ligue 1", season: "Saison 2026-2027", slots: {top: 3, bottom: 2},
+    teams: ["Jaraaf","Génération Foot","Teungueth FC","Casa Sports","Pikine","Dakar Sacré-Cœur"],
+    matches: [
+      // [journée, date, domicile, score dom, score ext, extérieur]  (score null = à jouer)
+      [1,"2026-11-14","Jaraaf",2,1,"Pikine"],
+      [1,"2026-11-14","Génération Foot",1,1,"Casa Sports"],
+      [1,"2026-11-15","Teungueth FC",0,2,"Dakar Sacré-Cœur"],
+      [2,"2026-11-21","Casa Sports",1,0,"Jaraaf"],
+      [2,"2026-11-21","Pikine",0,3,"Génération Foot"],
+      [2,"2026-11-22","Dakar Sacré-Cœur",1,1,"Teungueth FC"],
+      [3,"2027-01-09","Jaraaf",null,null,"Génération Foot"],
+      [3,"2027-01-09","Teungueth FC",null,null,"Pikine"],
+      [3,"2027-01-10","Casa Sports",null,null,"Dakar Sacré-Cœur"]
+    ],
+    players: [
+      ["Moussa Diop","Génération Foot","Attaquant",4,1],
+      ["Ibrahima Sow","Jaraaf","Attaquant",3,2],
+      ["Cheikh Ndiaye","Dakar Sacré-Cœur","Milieu",2,3],
+      ["Abdou Fall","Casa Sports","Attaquant",2,0],
+      ["Pape Gueye","Teungueth FC","Milieu",1,2],
+      ["Mamadou Sarr","Pikine","Défenseur",1,0]
+    ]
+  },
+  L2: {
+    name: "Ligue 2", season: "Saison 2026-2027", slots: {top: 2, bottom: 2},
+    teams: ["Mbour Petite-Côte","Guédiawaye FC","Linguère","Stade de Mbour","AS Douanes","Diambars"],
+    matches: [
+      [1,"2026-11-14","Linguère",1,0,"Diambars"],
+      [1,"2026-11-14","AS Douanes",2,2,"Guédiawaye FC"],
+      [1,"2026-11-15","Mbour Petite-Côte",3,1,"Stade de Mbour"],
+      [2,"2026-11-21","Diambars",0,0,"AS Douanes"],
+      [2,"2026-11-21","Guédiawaye FC",1,2,"Mbour Petite-Côte"],
+      [2,"2026-11-22","Stade de Mbour",0,1,"Linguère"],
+      [3,"2027-01-09","Linguère",null,null,"Mbour Petite-Côte"],
+      [3,"2027-01-09","AS Douanes",null,null,"Stade de Mbour"]
+    ],
+    players: [
+      ["Alioune Badji","Mbour Petite-Côte","Attaquant",3,1],
+      ["Samba Ba","Guédiawaye FC","Attaquant",2,0],
+      ["Omar Thiam","Linguère","Milieu",1,2],
+      ["Babacar Mbaye","AS Douanes","Attaquant",2,1]
+    ]
+  }
+};
+/* ======================================================================== */
 
+let league = "L1";
+const $ = s => document.querySelector(s);
+const fmt = d => new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+
+function standings(L){
+  const t = {};
+  L.teams.forEach(n => t[n] = {n,j:0,g:0,nl:0,p:0,bp:0,bc:0});
+  L.matches.forEach(([,,h,hs,as,a]) => {
+    if(hs===null) return;
+    const H=t[h], A=t[a];
+    H.j++;A.j++;H.bp+=hs;H.bc+=as;A.bp+=as;A.bc+=hs;
+    if(hs>as){H.g++;A.p++} else if(hs<as){A.g++;H.p++} else {H.nl++;A.nl++}
+  });
+  return Object.values(t).map(x=>({...x,pts:x.g*3+x.nl,diff:x.bp-x.bc}))
+    .sort((a,b)=>b.pts-a.pts||b.diff-a.diff||b.bp-a.bp||a.n.localeCompare(b.n));
+}
+
+function renderTable(L){
+  const rows = standings(L), n = rows.length;
+  $("#table").innerHTML = `<div class="panel scroll"><table>
+    <thead><tr><th>#</th><th>Équipe</th><th>J</th><th>G</th><th>N</th><th>P</th><th>BP</th><th>BC</th><th>Diff</th><th>Pts</th></tr></thead>
+    <tbody>${rows.map((r,i)=>`<tr class="${i<L.slots.top?"top":i>=n-L.slots.bottom?"bot":""}">
+      <td>${i+1}</td><td>${r.n}</td><td>${r.j}</td><td>${r.g}</td><td>${r.nl}</td><td>${r.p}</td>
+      <td>${r.bp}</td><td>${r.bc}</td><td>${r.diff>0?"+":""}${r.diff}</td><td class="pts">${r.pts}</td></tr>`).join("")}</tbody></table></div>
+    <p class="legend">Vert : places en tête du classement. Rouge : zone de relégation.</p>`;
+}
+
+function matchHTML([,d,h,hs,as,a]){
+  const done = hs!==null;
+  return `<div class="match"><span class="h">${h}</span>
+    <span class="score ${done?"":"up"}">${done?hs+" - "+as:"à jouer"}</span><span class="a">${a}</span>
+    <span class="date">${fmt(d)}</span></div>`;
+}
+
+function renderMatches(L){
+  const days = [...new Set(L.matches.map(m=>m[0]))].sort((a,b)=>b-a);
+  const opts = days.map(d=>`<option value="${d}">Journée ${d}</option>`).join("");
+  $("#matches").innerHTML = `<div class="filters"><label>Afficher <select id="day"><option value="all">Toutes les journées</option>${opts}</select></label></div><div id="list"></div>`;
+  const draw = () => {
+    const v = $("#day").value;
+    const shown = days.filter(d=>v==="all"||String(d)===v);
+    $("#list").innerHTML = shown.map(d=>`<h2>Journée ${d}</h2><div class="panel">${
+      L.matches.filter(m=>m[0]===d).map(matchHTML).join("")}</div>`).join("");
+  };
+  $("#day").onchange = draw; draw();
+}
+
+function renderPlayers(L){
+  const rows = [...L.players].sort((a,b)=>b[3]-a[3]||b[4]-a[4]);
+  $("#players").innerHTML = `<h2>Meilleurs buteurs</h2><div class="panel scroll"><table>
+    <thead><tr><th>#</th><th>Joueur</th><th>Club</th><th>Poste</th><th>Buts</th><th>Passes déc.</th></tr></thead>
+    <tbody>${rows.map((p,i)=>`<tr><td>${i+1}</td><td>${p[0]}</td><td style="text-align:center">${p[1]}</td><td>${p[2]}</td><td class="pts">${p[3]}</td><td>${p[4]}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+function render(){
+  const L = DATA[league];
+  $("#title").textContent = L.name;
+  $("#sub").textContent = L.season;
+  renderTable(L); renderMatches(L); renderPlayers(L);
+}
+
+document.querySelectorAll(".league button").forEach(b => b.onclick = () => {
+  league = b.dataset.l;
+  document.querySelectorAll(".league button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  render();
+});
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  ["table","matches","players"].forEach(id=>$("#"+id).classList.toggle("hidden",id!==b.dataset.t));
+});
+render();
+</script>
 </body>
 </html>
